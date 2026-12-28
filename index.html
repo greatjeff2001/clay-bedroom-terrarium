@@ -7,7 +7,7 @@
 #canvas{display:block;width:100%;height:100%}#status{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#201812;z-index:9;text-align:center;padding:24px}
 #bar{width:min(300px,80vw);height:12px;background:#4a3828;border-radius:99px;overflow:hidden}#fill{height:100%;width:0;background:#e8b04b;transition:width .2s}
 #msg{font-size:17px}#sub{font-size:13px;opacity:.75}button{font-size:16px;padding:10px 22px;border:0;border-radius:99px;background:#e8b04b}</style></head>
-<body><canvas id="canvas"></canvas><div id="status"><div style="font-size:42px">🪴</div><div id="msg">準備載入…</div><div id="bar"><div id="fill"></div></div><div id="sub">PWA 版 v70</div></div>
+<body><canvas id="canvas"></canvas><div id="status"><div style="font-size:42px">🪴</div><div id="msg">準備載入…</div><div id="bar"><div id="fill"></div></div><div id="sub">PWA 版 v71</div></div>
 <script>
 window.__claySaveGet=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
 window.__claySaveSet=function(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -24,7 +24,7 @@ window.fetch=function(url,opt){const u=String(url&&url.url||url);
  return origFetch(url,opt)};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script><script src="index.js"></script><script>
-const GODOT_CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":1,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8894512,"index.wasm":21340183},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":1};
+const GODOT_CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":1,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8894736,"index.wasm":21340183},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":1};
 const engine=new Engine(GODOT_CONFIG);
 engine.startGame({canvas:document.getElementById('canvas'),onProgress:function(c,t){if(t>0){fill.style.width=(85+Math.round(c/t*15))+'%';msg.textContent='啟動遊戲…'}}}).then(function(){document.getElementById('status').remove()}).catch(function(e){msg.textContent='載入失敗：'+(e&&e.message||e);sub.innerHTML='<button onclick="location.reload()">重新載入</button>'});
 </script></body></html>

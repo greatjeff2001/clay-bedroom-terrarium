@@ -1,0 +1,1 @@
+# 黏土臥室 × 苔光生態盒 PWA\n\nGodot 正常版 PWA，Safari 開啟可加入主畫面。\n

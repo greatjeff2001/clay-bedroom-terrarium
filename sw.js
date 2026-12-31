@@ -1,4 +1,4 @@
-const C='clay-v77';
+const C='clay-v78';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -10,10 +10,17 @@ self.addEventListener('fetch',e=>{
   return;
  }
  e.respondWith(caches.open(C).then(async c=>{
-  const hit=await c.match(e.request);
-  if(hit)return hit;
+  // v78 快取修復：帶 r 參數的重新下載要寫回正式網址，壞快取被換掉，下次不用再重下載
+  const bust=url.searchParams.has('r');
+  if(!bust){
+   const hit=await c.match(e.request);
+   if(hit)return hit;
+  }
   const r=await fetch(e.request);
-  if(r.ok)c.put(e.request,r.clone()).catch(()=>{});
+  if(r.ok){
+   const canon=new URL(e.request.url);canon.searchParams.delete('r');
+   c.put(canon.toString(),r.clone()).catch(()=>{});
+  }
   return r;
  }));
 });
